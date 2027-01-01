@@ -1,0 +1,10 @@
+
+fastapi
+uvicorn[standard]
+python-multipart
+anthropic
+google-genai
+google-cloud-storage
+pydantic
+python-dotenv
+  

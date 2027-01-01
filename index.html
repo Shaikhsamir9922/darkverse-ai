@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DARKVERSE AI Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0b0b10;color:#fff;
+ font-family:Arial,sans-serif;padding:22px
+}
+.container{max-width:750px;margin:auto}
+h1{color:#d9b56d;letter-spacing:2px}
+.subtitle{color:#999}
+.panel{
+ background:#17171e;border:1px solid #30303a;
+ padding:20px;border-radius:15px;margin-top:22px
+}
+label{display:block;margin:17px 0 8px}
+input,textarea,select{
+ width:100%;padding:13px;background:#0d0d12;
+ color:white;border:1px solid #383844;
+ border-radius:8px;font-size:15px
+}
+textarea{height:180px;resize:vertical}
+button{
+ background:#d9b56d;color:#111;border:0;
+ border-radius:8px;padding:14px 20px;
+ font-weight:bold;margin-top:18px;width:100%
+}
+#result{display:none;white-space:pre-wrap;
+ line-height:1.6;background:#101016;padding:15px;
+ border-radius:8px;margin-top:15px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>DARKVERSE AI</h1>
+<p class="subtitle">Autonomous Cinematic Production Studio</p>
+
+<div class="panel">
+<h2>Create Your Movie</h2>
+
+<label>Movie Title</label>
+<input id="title" placeholder="Enter movie title">
+
+<label>Your Complete Story</label>
+<textarea id="story" placeholder="Paste your complete story here..."></textarea>
+
+<label>Movie Duration</label>
+<select id="duration">
+<option>10 Minutes</option>
+<option>20 Minutes</option>
+<option>30 Minutes</option>
+<option selected>60 Minutes</option>
+</select>
+
+<label>Movie Language</label>
+<select id="language">
+<option>Hindi</option>
+<option>English</option>
+<option>Urdu</option>
+<option>Other</option>
+</select>
+
+<label>Visual Quality</label>
+<select id="quality">
+<option>720p</option>
+<option selected>1080p</option>
+<option>4K</option>
+</select>
+
+<button onclick="generate()">GENERATE PRODUCTION PLAN</button>
+
+<div id="result"></div>
+<button id="copy" style="display:none" onclick="copyPlan()">
+COPY PRODUCTION PROMPT
+</button>
+</div>
+</div>
+
+<script>
+function generate(){
+ const title=document.getElementById('title').value.trim();
+ const story=document.getElementById('story').value.trim();
+ const duration=document.getElementById('duration').value;
+ const language=document.getElementById('language').value;
+ const quality=document.getElementById('quality').value;
+
+ if(!title || story.length<50){
+  alert("Enter a title and a story of at least 50 characters.");
+  return;
+ }
+
+ const prompt=`You are the MASTER DIRECTOR of DARKVERSE AI.
+
+MOVIE TITLE: ${title}
+DURATION: ${duration}
+LANGUAGE: ${language}
+VISUAL QUALITY: ${quality}
+
+YOUR MISSION:
+Convert this story into a complete cinematic film production plan.
+
+1. Analyze the complete story.
+2. Identify every character and create detailed character profiles.
+3. Create consistent visual reference descriptions.
+4. Divide the story into scenes.
+5. Divide each scene into individual camera shots.
+6. Write image generation prompts for every required frame.
+7. Write cinematic video generation prompts compatible with Google Flow and Veo.
+8. Write complete dialogues with character names.
+9. Prepare voice acting and dubbing instructions.
+10. Plan background music, sound effects and transitions.
+11. Prepare an editing timeline.
+12. Check continuity between every scene.
+
+IMPORTANT:
+- Do not skip important story events.
+- Maintain character appearance consistently.
+- Preserve the original story.
+- Do not invent major plot events.
+- Calculate realistic scene durations.
+- Make the final film match the requested duration.
+- Organize all outputs in production order.
+- Never claim that videos or audio have been generated unless they actually exist.
+
+OUTPUT:
+Create a complete production blueprint, organized scene by scene.
+
+ORIGINAL STORY:
+
+${story}`;
+
+ document.getElementById('result').textContent=prompt;
+ document.getElementById('result').style.display='block';
+ document.getElementById('copy').style.display='block';
+}
+
+function copyPlan(){
+ const prompt=document.getElementById('result').textContent;
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(prompt)
+   .then(()=>alert("Production prompt copied!"))
+   .catch(()=>alert("Please select and copy the prompt."));
+ }else{
+  alert("Please select and copy the prompt.");
+ }
+}
+</script>
+</body>
+</html>
